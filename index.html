@@ -2998,6 +2998,10 @@ function finishOnb(){if(MODE==="local"){const n=$("onbName").value.trim();if(n){
 
 /* ---------- Modo local (só index) ---------- */
 function loadLocal(){const q=new URLSearchParams(location.search);
+  const qc=q.get("code");   // ?code=VIP-LEANCLUB libera o produto ao voltar da página de obrigado
+  if(qc){const hh=lpHash(qc),key=Object.keys(CONFIG.unlockCodes||{}).find(k=>CONFIG.unlockCodes[k]===hh);
+    if(key){const own=new Set(S.get("extras",[]));own.add(key);S.set("extras",[...own]);window.__justUnlocked=key;}
+    q.delete("code");try{history.replaceState(null,"",location.pathname+(q.toString()?"?"+q.toString():"")+location.hash);}catch(e){}}
   if(q.get("extras")){const own=new Set(S.get("extras",[]));q.get("extras").split(",").forEach(x=>own.add(x.trim()));S.set("extras",[...own]);}
   if(!S.get("since",null))S.set("since",Date.now());
   const since=S.get("since",Date.now()),days=Math.floor((Date.now()-since)/DAY),owned={};S.get("extras",[]).forEach(k=>owned[k]=true);
@@ -3064,7 +3068,7 @@ applyStatic();$("markIc").innerHTML=ic("leaf");document.querySelectorAll("[data-
 $("plClose").innerHTML=ic("down");$("plPrev").innerHTML=ic("prev");$("plNext").innerHTML=ic("next");
 $("trainNumIc").innerHTML=ic("dumb");$("planArrow").innerHTML=ic("arrow");
 setInterval(()=>{if(MEMBER&&C&&$("v-home").classList.contains("on"))renderHome();},60000);
-if(MODE==="local"){loadLocal();renderAll();go(S.get("tab","home"));startOnb();}else bootApi();
+if(MODE==="local"){loadLocal();renderAll();const ju=window.__justUnlocked;go(ju?(ju==="vip"?"vip":"recipes"):S.get("tab","home"));if(ju)setTimeout(()=>toast(t("t_unlocked")),300);startOnb();}else bootApi();
 </script>
 </body>
 </html>
