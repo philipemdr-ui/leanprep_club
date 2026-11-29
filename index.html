@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -344,6 +344,68 @@ main{padding:14px 14px 0}
 .av b{display:block;font-size:14.5px;margin-top:8px}
 .av.on{border-color:var(--g);box-shadow:0 0 0 3px rgba(34,197,94,.3),var(--e1)}
 .pl-next{display:flex;align-items:center;gap:10px;margin-top:10px;padding:11px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:13px}
+
+/* ===================== DESIGN 3D · camada final =====================
+   Luz vem de cima à esquerda; superfícies em camadas; verde da marca como luz. */
+:root{--surf1:#17221C;--surf2:#0F1712;--hair:rgba(255,255,255,.075);--hairTop:rgba(255,255,255,.12);
+  --lift:0 1px 0 rgba(255,255,255,.08) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 2px 4px rgba(0,0,0,.35),0 22px 44px -26px rgba(0,0,0,.95);
+  --lift2:0 1px 0 rgba(255,255,255,.1) inset,0 -1px 0 rgba(0,0,0,.5) inset,0 4px 10px rgba(0,0,0,.4),0 36px 60px -30px rgba(0,0,0,1)}
+body{background:#080C0A}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 30% at 18% 8%,rgba(34,197,94,.20),transparent 70%),radial-gradient(34% 26% at 92% 42%,rgba(20,184,166,.12),transparent 70%),radial-gradient(40% 30% at 30% 96%,rgba(34,197,94,.10),transparent 70%)}
+main{position:relative}
+/* Cabeçalho e navegação de vidro */
+.top{background:rgba(9,14,11,.62);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-bottom:1px solid var(--hair)}
+.mark{background:radial-gradient(circle at 30% 25%,#2E6B45,#10301D 70%);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 16px -8px rgba(34,197,94,.6)}
+.avatar,.langbtn,.units{box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 6px 12px -8px rgba(0,0,0,.9)}
+.avatar{background:linear-gradient(180deg,#3BE07F,#16A34A)}
+.nav{background:rgba(14,20,16,.58);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border:1px solid var(--hairTop);border-radius:26px;padding:7px;
+  box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 24px 48px -16px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4)}
+.nav button{border-radius:18px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s,color .25s}
+.nav button.on{background:linear-gradient(180deg,rgba(74,222,128,.28),rgba(22,163,74,.16));color:#B7F7CF;transform:translateY(-3px);
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 10px 18px -10px rgba(34,197,94,.75),0 0 0 1px rgba(74,222,128,.35)}
+.nav button.on svg{filter:drop-shadow(0 2px 6px rgba(74,222,128,.7))}
+/* Cards em camadas */
+.card{background:linear-gradient(165deg,var(--surf1) 0%,var(--surf2) 100%);border:1px solid var(--hair);border-top-color:var(--hairTop);box-shadow:var(--lift);border-radius:24px}
+.card.hero{background:radial-gradient(120% 90% at 100% 0%,rgba(34,197,94,.22),transparent 55%),linear-gradient(165deg,#18261E,#0D1511);border-color:rgba(74,222,128,.22)}
+.stat b{background:linear-gradient(180deg,#8CF5B4 0%,#22C55E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile{background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.01));border:1px solid var(--hair);border-top-color:var(--hairTop);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 12px 20px -16px rgba(0,0,0,.9);backdrop-filter:blur(8px)}
+.mod{padding:8px 8px 0}
+.mod .art{border-radius:18px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 -30px 50px -30px rgba(0,0,0,.85) inset,0 10px 22px -14px rgba(0,0,0,.95)}
+.mod .bd{padding:14px 10px 12px}
+.mod .art .ic,.wcard .art .ic{color:#4ADE80;filter:drop-shadow(0 10px 18px rgba(34,197,94,.45))}
+.mod .art:not([style*="url("]){background:radial-gradient(70% 90% at 50% 20%,#1F4A30,#0C1A12 75%)}
+.num{background:radial-gradient(circle at 30% 25%,rgba(74,222,128,.25),rgba(16,48,29,.6));box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 6px 12px -6px rgba(0,0,0,.9)}
+.wcard{padding:8px 8px 0}
+.wcard .art{border-radius:18px}
+.wcard .bd{padding:14px 10px 12px!important}
+/* Linhas de checklist e listas como peças elevadas */
+.ck,.rrow,.cel,.acc .acc-row{transition:transform .15s}
+.ck,.rrow,.cel{background:linear-gradient(165deg,#141E18,#0E1511);border:1px solid var(--hair);border-top-color:rgba(255,255,255,.09);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 10px 18px -14px rgba(0,0,0,.95)}
+.ck:active,.rrow:active,.cel:active{transform:scale(.985)}
+.ck .c{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.08),transparent 60%);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 3px 6px -2px rgba(0,0,0,.7)}
+.ck.on .c{background:radial-gradient(circle at 35% 30%,#7CF0A8,#16A34A 70%);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 12px -4px rgba(34,197,94,.7)}
+.thumb{border-radius:14px}
+/* Botões, chips e pílulas com volume */
+.btn{background:linear-gradient(180deg,#45E58A 0%,#1FB457 55%,#16A34A 100%);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -2px 0 rgba(0,0,0,.18) inset,0 4px 0 #0E7A36,0 16px 26px -12px rgba(34,197,94,.75)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 1px 0 #0E7A36,0 6px 12px -6px rgba(34,197,94,.6)}
+.btn.ghost,.btn.soft{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--hairTop);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 3px 0 rgba(0,0,0,.55),0 12px 20px -14px rgba(0,0,0,.9)}
+.btn.goldb{background:linear-gradient(180deg,#FDE68A 0%,#FACC15 55%,#EAB308 100%);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 4px 0 #A16207,0 16px 26px -12px rgba(250,204,21,.6)}
+.chip,.day,.wd button{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--hair);border-top-color:var(--hairTop);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 6px 12px -10px rgba(0,0,0,.9)}
+.chip.on,.day.on,.wd button.on{background:linear-gradient(180deg,#45E58A,#16A34A);border-color:transparent;color:#04130A;box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 8px 16px -8px rgba(34,197,94,.7)}
+.pill{background:linear-gradient(180deg,rgba(74,222,128,.14),rgba(74,222,128,.04));box-shadow:0 1px 0 rgba(255,255,255,.08) inset;backdrop-filter:blur(6px)}
+.field,.search{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(255,255,255,.02));border:1px solid var(--hair);box-shadow:0 2px 6px rgba(0,0,0,.45) inset}
+.field:focus,.search:focus{border-color:rgba(74,222,128,.5);box-shadow:0 2px 6px rgba(0,0,0,.45) inset,0 0 0 3px rgba(34,197,94,.18)}
+/* Folhas (sheets) e player */
+.sheet{background:linear-gradient(180deg,#16201A,#0C130F);border-top:1px solid var(--hairTop);box-shadow:0 -30px 60px -20px rgba(0,0,0,.9)}
+.sheet-bg{backdrop-filter:blur(6px) saturate(1.2)}
+.ib{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--hairTop);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 8px 16px -10px rgba(0,0,0,.9)}
+.ring svg{filter:drop-shadow(0 6px 14px rgba(34,197,94,.45))}
+.stage{border-radius:26px;box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 30px 60px -30px rgba(0,0,0,1),0 0 0 1px rgba(255,255,255,.06)}
+/* Entrada das abas em perspectiva (uma única animação de navegação) */
+@keyframes view3d{from{opacity:0;transform:perspective(1200px) rotateX(7deg) translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.view.on{animation:view3d .45s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}.nav button.on{transform:none}}
 </style>
 </head>
 <body>
@@ -561,7 +623,7 @@ main{padding:14px 14px 0}
     <div class="err" id="loginErr"></div>
     <button class="btn" id="loginBtn" type="submit" data-t="login_btn">Access member app</button>
   </form>
-  <a class="btn ghost" id="subscribeBtn" data-t="trial_btn" style="margin-top:10px" target="_blank" rel="noopener">Start your 7-day trial for $9</a>
+  <a class="btn ghost" id="subscribeBtn" data-t="trial_btn" style="margin-top:10px" target="_blank" rel="noopener">Start your 7-day trial for €9</a>
   <p class="disc" style="text-align:center" data-t="same_email">Use the same email you used to pay.</p>
 </div>
 
@@ -614,7 +676,7 @@ en: {
   checking_mem:"Checking your membership…",
   welcome_back:'Welcome <span class="g">back.</span>', login_s:"Enter the email you used at checkout to open your member app.",
   inactive:"Your membership is no longer active, so access to the app has been paused. Reactivate below to get your weekly plans back.",
-  login_btn:"Access member app", trial_btn:"Start your 7-day trial for $9", same_email:"Use the same email you used to pay.", reactivate:"Reactivate my membership",
+  login_btn:"Access member app", trial_btn:"Start your 7-day trial for €9", same_email:"Use the same email you used to pay.", reactivate:"Reactivate my membership",
   checking:"Checking…", no_member:"We couldn't find an active membership for this email.", conn_err:"Connection problem. Try again.", too_many:"Too many attempts. Try again in a few minutes.",
   onb_h:'Welcome to <span class="g">the club.</span>', onb_h_name:'Welcome to the club, <span class="g">{n}.</span>',
   onb_s:"Your first 7 days are a gentle reset with soothing teas and light meals. After that, a new meal plan and 3 home workouts with your animated coach unlock every week.",
@@ -667,7 +729,7 @@ en: {
   list_pill:"WEEK {n} · SMART GROCERY LIST", list_sub:"Organized by aisle · {u}",
   canceled:" · canceled", access_until:"Access until", trial_ends:"Trial ends", weeks_1:"{n} week", weeks_n:"{n} weeks",
   units_us:"US (oz, cups, °F)", units_m:"Metric (g, ml, °C)", name_prompt:"Your first name:", logout_q:"Log out of LeanPrep Club?",
-  trial_label:"7-Day Trial ($9)", active_label:"Active Member ($29/mo)", help_subject:"LeanPrep Club help",
+  trial_label:"7-Day Trial (€9)", active_label:"Active Member (€29/mo)", help_subject:"LeanPrep Club help",
   walk_round:"WEEK {n} · {m} MIN", walk_lb:"WALK", first_up:"First up: {n}", easier:"Easier: {e}.", you_done:"You're done", last_move:"Last move", video:"VIDEO",
   coach_na:"Coach unavailable. Follow the written cues below.", coach_err:"Couldn't load the coach. You can still follow the written cues and the timer.",
   nav_vip:"VIP", vip_pill:"VIP ACCESS", vip_h:"Your <span class=\"g\">VIP</span> area", vip_s:"Your weekly grocery list and light recipes for every holiday of the year.", vip_tab_list:"Grocery list", vip_tab_cel:"Holidays", vip_lock_h:"Unlock VIP for life", vip_lock_s:"One payment, yours forever. No monthly fee.", vip_b1:"A smart grocery list for every week, organised by aisle", vip_b2:"{n} holidays with {r} light recipes from the US, UK, Ireland, Australia, New Zealand, France, Spain and Italy", vip_b3:"A guilt-free cake for your birthday", vip_buy:"Unlock VIP · {p}", vip_lifetime:"LIFETIME ACCESS", vip_items:"{n} items", vip_preview:"Your grocery list this week", vip_upcoming:"Holidays coming up", vip_locked_t:"Unlock VIP to see these recipes", vip_card_s:"Grocery list + {n} holiday recipes · lifetime · {p}", cel_all:"All", cel_today:"Today!", cel_tomorrow:"Tomorrow", cel_in:"In {n} days", cel_recipes:"{n} recipes", cel_recipe1:"{n} recipe", cel_set_bday:"Add your birthday", cel_bday_h:"When's your birthday?", cel_bday_s:"We'll count down the days to it right here.", cel_save:"Save", disc_cel:"Holiday recipes are lighter versions of traditional dishes. Nutrition values are estimates per serving.", f_vip:"VIP", m_vip_tag:"VIP", m_vip_t:"VIP area", m_vip_d:"{n} items left on this week's list, plus recipes for every holiday.", m_vip_d0:"Grocery list and holiday recipes. One payment, lifetime access.",
@@ -703,7 +765,7 @@ fr: {
   checking_mem:"Vérification de votre abonnement…",
   welcome_back:'Bon <span class="g">retour.</span>', login_s:"Saisissez l'e-mail utilisé lors du paiement pour ouvrir votre espace membre.",
   inactive:"Votre abonnement n'est plus actif, l'accès à l'app est donc suspendu. Réactivez-le ci-dessous pour retrouver vos plans de la semaine.",
-  login_btn:"Accéder à l'app", trial_btn:"Commencer l'essai de 7 jours pour 9 $", same_email:"Utilisez le même e-mail que pour le paiement.", reactivate:"Réactiver mon abonnement",
+  login_btn:"Accéder à l'app", trial_btn:"Commencer l'essai de 7 jours pour 9 €", same_email:"Utilisez le même e-mail que pour le paiement.", reactivate:"Réactiver mon abonnement",
   checking:"Vérification…", no_member:"Aucun abonnement actif trouvé pour cet e-mail.", conn_err:"Problème de connexion. Réessayez.", too_many:"Trop de tentatives. Réessayez dans quelques minutes.",
   onb_h:'Bienvenue dans <span class="g">le club.</span>', onb_h_name:'Bienvenue dans le club, <span class="g">{n}.</span>',
   onb_s:"Vos 7 premiers jours sont un reset en douceur avec des thés apaisants et des repas légers. Ensuite, un nouveau plan repas et 3 séances à la maison avec votre coach animé se débloquent chaque semaine.",
@@ -756,7 +818,7 @@ fr: {
   list_pill:"SEMAINE {n} · LISTE DE COURSES", list_sub:"Classée par rayon · {u}",
   canceled:" · résilié", access_until:"Accès jusqu'au", trial_ends:"Fin de l'essai", weeks_1:"{n} semaine", weeks_n:"{n} semaines",
   units_us:"US (oz, tasses, °F)", units_m:"Métrique (g, ml, °C)", name_prompt:"Votre prénom :", logout_q:"Se déconnecter de LeanPrep Club ?",
-  trial_label:"Essai 7 jours (9 $)", active_label:"Membre actif (29 $/mois)", help_subject:"Aide LeanPrep Club",
+  trial_label:"Essai 7 jours (9 €)", active_label:"Membre actif (29 €/mois)", help_subject:"Aide LeanPrep Club",
   walk_round:"SEMAINE {n} · {m} MIN", walk_lb:"MARCHE", first_up:"Pour commencer : {n}", easier:"Plus facile : {e}.", you_done:"C'est fini", last_move:"Dernier exercice", video:"VIDÉO",
   coach_na:"Coach indisponible. Suivez les consignes écrites ci-dessous.", coach_err:"Impossible de charger le coach. Vous pouvez suivre les consignes écrites et le minuteur.",
   nav_vip:"VIP", vip_pill:"ACCÈS VIP", vip_h:"Votre espace <span class=\"g\">VIP</span>", vip_s:"Votre liste de courses de la semaine et des recettes légères pour chaque fête de l'année.", vip_tab_list:"Liste de courses", vip_tab_cel:"Fêtes", vip_lock_h:"Débloquez le VIP à vie", vip_lock_s:"Un seul paiement, à vous pour toujours. Sans abonnement.", vip_b1:"Une liste de courses maligne chaque semaine, classée par rayon", vip_b2:"{n} fêtes avec {r} recettes légères des États-Unis, du Royaume-Uni, d'Irlande, d'Australie, de Nouvelle-Zélande, de France, d'Espagne et d'Italie", vip_b3:"Un gâteau sans culpabilité pour votre anniversaire", vip_buy:"Débloquer le VIP · {p}", vip_lifetime:"ACCÈS À VIE", vip_items:"{n} articles", vip_preview:"Votre liste de courses de la semaine", vip_upcoming:"Prochaines fêtes", vip_locked_t:"Débloquez le VIP pour voir ces recettes", vip_card_s:"Liste de courses + {n} recettes de fête · à vie · {p}", cel_all:"Tous", cel_today:"Aujourd'hui !", cel_tomorrow:"Demain", cel_in:"Dans {n} jours", cel_recipes:"{n} recettes", cel_recipe1:"{n} recette", cel_set_bday:"Ajoutez votre anniversaire", cel_bday_h:"Quelle est la date de votre anniversaire ?", cel_bday_s:"Nous ferons le compte à rebours ici.", cel_save:"Enregistrer", disc_cel:"Les recettes de fête sont des versions allégées des plats traditionnels. Valeurs nutritionnelles estimées par portion.", f_vip:"VIP", m_vip_tag:"VIP", m_vip_t:"Espace VIP", m_vip_d:"Encore {n} articles sur la liste de la semaine, plus des recettes pour chaque fête.", m_vip_d0:"Liste de courses et recettes de fête. Un seul paiement, accès à vie.",
@@ -792,7 +854,7 @@ es: {
   checking_mem:"Comprobando tu membresía…",
   welcome_back:'Hola de <span class="g">nuevo.</span>', login_s:"Introduce el correo que usaste al pagar para abrir tu app de miembro.",
   inactive:"Tu membresía ya no está activa, así que el acceso a la app está en pausa. Reactívala abajo para recuperar tus planes semanales.",
-  login_btn:"Entrar en la app", trial_btn:"Empieza tu prueba de 7 días por 9 $", same_email:"Usa el mismo correo con el que pagaste.", reactivate:"Reactivar mi membresía",
+  login_btn:"Entrar en la app", trial_btn:"Empieza tu prueba de 7 días por 9 €", same_email:"Usa el mismo correo con el que pagaste.", reactivate:"Reactivar mi membresía",
   checking:"Comprobando…", no_member:"No encontramos una membresía activa con este correo.", conn_err:"Problema de conexión. Inténtalo de nuevo.", too_many:"Demasiados intentos. Prueba de nuevo en unos minutos.",
   onb_h:'Bienvenida al <span class="g">club.</span>', onb_h_name:'Bienvenida al club, <span class="g">{n}.</span>',
   onb_s:"Tus primeros 7 días son un reset suave con tés relajantes y comidas ligeras. Después, cada semana se desbloquean un nuevo plan de comidas y 3 entrenamientos en casa con tu coach animado.",
@@ -845,7 +907,7 @@ es: {
   list_pill:"SEMANA {n} · LISTA DE LA COMPRA", list_sub:"Ordenada por pasillo · {u}",
   canceled:" · cancelada", access_until:"Acceso hasta", trial_ends:"Fin de la prueba", weeks_1:"{n} semana", weeks_n:"{n} semanas",
   units_us:"EE. UU. (oz, tazas, °F)", units_m:"Métrico (g, ml, °C)", name_prompt:"Tu nombre:", logout_q:"¿Cerrar sesión en LeanPrep Club?",
-  trial_label:"Prueba de 7 días (9 $)", active_label:"Miembro activo (29 $/mes)", help_subject:"Ayuda LeanPrep Club",
+  trial_label:"Prueba de 7 días (9 €)", active_label:"Miembro activo (29 €/mes)", help_subject:"Ayuda LeanPrep Club",
   walk_round:"SEMANA {n} · {m} MIN", walk_lb:"CAMINATA", first_up:"Primero: {n}", easier:"Más fácil: {e}.", you_done:"¡Terminado!", last_move:"Último ejercicio", video:"VÍDEO",
   coach_na:"Coach no disponible. Sigue las indicaciones escritas de abajo.", coach_err:"No se pudo cargar el coach. Puedes seguir las indicaciones escritas y el temporizador.",
   nav_vip:"VIP", vip_pill:"ACCESO VIP", vip_h:"Tu zona <span class=\"g\">VIP</span>", vip_s:"Tu lista de la compra semanal y recetas ligeras para cada fiesta del año.", vip_tab_list:"Lista de la compra", vip_tab_cel:"Fiestas", vip_lock_h:"Desbloquea el VIP para siempre", vip_lock_s:"Un solo pago, tuyo para siempre. Sin cuota mensual.", vip_b1:"Una lista de la compra inteligente cada semana, ordenada por pasillo", vip_b2:"{n} fiestas con {r} recetas ligeras de EE. UU., Reino Unido, Irlanda, Australia, Nueva Zelanda, Francia, España e Italia", vip_b3:"Una tarta sin culpa para tu cumpleaños", vip_buy:"Desbloquear VIP · {p}", vip_lifetime:"ACCESO DE POR VIDA", vip_items:"{n} productos", vip_preview:"Tu lista de la compra de esta semana", vip_upcoming:"Próximas fiestas", vip_locked_t:"Desbloquea el VIP para ver estas recetas", vip_card_s:"Lista de la compra + {n} recetas de fiesta · de por vida · {p}", cel_all:"Todos", cel_today:"¡Hoy!", cel_tomorrow:"Mañana", cel_in:"En {n} días", cel_recipes:"{n} recetas", cel_recipe1:"{n} receta", cel_set_bday:"Añade tu cumpleaños", cel_bday_h:"¿Cuándo es tu cumpleaños?", cel_bday_s:"Haremos aquí la cuenta atrás.", cel_save:"Guardar", disc_cel:"Las recetas de fiesta son versiones ligeras de platos tradicionales. Valores nutricionales estimados por ración.", f_vip:"VIP", m_vip_tag:"VIP", m_vip_t:"Zona VIP", m_vip_d:"Quedan {n} productos en la lista de la semana, más recetas para cada fiesta.", m_vip_d0:"Lista de la compra y recetas de fiesta. Un solo pago, acceso de por vida.",
@@ -881,7 +943,7 @@ it: {
   checking_mem:"Verifica dell'abbonamento…",
   welcome_back:'Bentornata<span class="g">.</span>', login_s:"Inserisci l'email usata al pagamento per aprire l'app riservata ai membri.",
   inactive:"Il tuo abbonamento non è più attivo, quindi l'accesso all'app è sospeso. Riattivalo qui sotto per riavere i tuoi piani settimanali.",
-  login_btn:"Accedi all'app", trial_btn:"Inizia la prova di 7 giorni a 9 $", same_email:"Usa la stessa email con cui hai pagato.", reactivate:"Riattiva il mio abbonamento",
+  login_btn:"Accedi all'app", trial_btn:"Inizia la prova di 7 giorni a 9 €", same_email:"Usa la stessa email con cui hai pagato.", reactivate:"Riattiva il mio abbonamento",
   checking:"Verifica…", no_member:"Non abbiamo trovato un abbonamento attivo per questa email.", conn_err:"Problema di connessione. Riprova.", too_many:"Troppi tentativi. Riprova tra qualche minuto.",
   onb_h:'Benvenuta nel <span class="g">club.</span>', onb_h_name:'Benvenuta nel club, <span class="g">{n}.</span>',
   onb_s:"I primi 7 giorni sono un reset delicato con tisane rilassanti e pasti leggeri. Poi, ogni settimana si sbloccano un nuovo piano pasti e 3 allenamenti a casa con il tuo coach animato.",
@@ -934,7 +996,7 @@ it: {
   list_pill:"SETTIMANA {n} · LISTA DELLA SPESA", list_sub:"Ordinata per reparto · {u}",
   canceled:" · disdetto", access_until:"Accesso fino al", trial_ends:"Fine della prova", weeks_1:"{n} settimana", weeks_n:"{n} settimane",
   units_us:"USA (oz, tazze, °F)", units_m:"Metrico (g, ml, °C)", name_prompt:"Il tuo nome:", logout_q:"Uscire da LeanPrep Club?",
-  trial_label:"Prova di 7 giorni (9 $)", active_label:"Membro attivo (29 $/mese)", help_subject:"Aiuto LeanPrep Club",
+  trial_label:"Prova di 7 giorni (9 €)", active_label:"Membro attivo (29 €/mese)", help_subject:"Aiuto LeanPrep Club",
   walk_round:"SETTIMANA {n} · {m} MIN", walk_lb:"CAMMINATA", first_up:"Si parte con: {n}", easier:"Più facile: {e}.", you_done:"Hai finito", last_move:"Ultimo esercizio", video:"VIDEO",
   coach_na:"Coach non disponibile. Segui le indicazioni scritte qui sotto.", coach_err:"Impossibile caricare il coach. Puoi comunque seguire le indicazioni scritte e il timer.",
   nav_vip:"VIP", vip_pill:"ACCESSO VIP", vip_h:"La tua area <span class=\"g\">VIP</span>", vip_s:"La tua lista della spesa settimanale e ricette leggere per ogni festa dell'anno.", vip_tab_list:"Lista della spesa", vip_tab_cel:"Feste", vip_lock_h:"Sblocca il VIP per sempre", vip_lock_s:"Un solo pagamento, tuo per sempre. Nessun canone mensile.", vip_b1:"Una lista della spesa intelligente ogni settimana, ordinata per reparto", vip_b2:"{n} feste con {r} ricette leggere da Stati Uniti, Regno Unito, Irlanda, Australia, Nuova Zelanda, Francia, Spagna e Italia", vip_b3:"Una torta senza sensi di colpa per il tuo compleanno", vip_buy:"Sblocca il VIP · {p}", vip_lifetime:"ACCESSO A VITA", vip_items:"{n} prodotti", vip_preview:"La tua lista della spesa di questa settimana", vip_upcoming:"Prossime feste", vip_locked_t:"Sblocca il VIP per vedere queste ricette", vip_card_s:"Lista della spesa + {n} ricette delle feste · a vita · {p}", cel_all:"Tutti", cel_today:"Oggi!", cel_tomorrow:"Domani", cel_in:"Tra {n} giorni", cel_recipes:"{n} ricette", cel_recipe1:"{n} ricetta", cel_set_bday:"Aggiungi il tuo compleanno", cel_bday_h:"Quando è il tuo compleanno?", cel_bday_s:"Faremo qui il conto alla rovescia.", cel_save:"Salva", disc_cel:"Le ricette delle feste sono versioni leggere dei piatti tradizionali. Valori nutrizionali stimati per porzione.", f_vip:"VIP", m_vip_tag:"VIP", m_vip_t:"Area VIP", m_vip_d:"Mancano {n} prodotti nella lista della settimana, più ricette per ogni festa.", m_vip_d0:"Lista della spesa e ricette delle feste. Un solo pagamento, accesso a vita.",
@@ -1774,7 +1836,7 @@ function buildGrocery(week) {
    EXTRAS (order bumps), BÔNUS e PREP — mesmos de antes
    --------------------------------------------------------------------- */
 const EXTRAS = [
-  { key:"airfryer", name:"The 15-Minute High-Protein Air Fryer Bible", price:"$24", emoji:"🔥", color:"#F97316",
+  { key:"airfryer", name:"The 15-Minute High-Protein Air Fryer Bible", price:24, emoji:"🔥", color:"#F97316",
     recipes:[
       { id:"b1r1", t:"extra", name:"Crispy Honey-Garlic Chicken Bites", e:"🍗", kcal:430,p:41,c:36,f:12,min:12,
         ing:[["7 oz","200 g","chicken breast, cubed"],["1 tbsp","15 g","cornstarch"],["1 tsp","5 ml","olive oil"],["1 tbsp","15 ml","honey"],["1 tbsp","15 ml","low-sodium soy sauce"],["½ tsp","½ tsp","garlic powder"]],
@@ -1792,7 +1854,7 @@ const EXTRAS = [
         ing:[["2 small","2 small","high-protein tortillas"],["5 oz","140 g","cooked lean ground turkey"],["¼ cup","30 g","reduced-fat cheddar"],["1 tsp","1 tsp","taco seasoning"]],
         steps:["Mix warm turkey with seasoning and cheese.","Fill tortillas, roll tightly, spray lightly with oil.","Air fry seam-side down at {380°F|190°C} for 7–8 min."] }
     ]},
-  { key:"treats", name:"Guilt-Free Cravings: High-Protein Sweet Treats", price:"$12", emoji:"🍫", color:"#A855F7",
+  { key:"treats", name:"Guilt-Free Cravings: High-Protein Sweet Treats", price:12, emoji:"🍫", color:"#A855F7",
     recipes:[
       { id:"b2r1", t:"extra", name:"60-Second Chocolate Lava Mug Cake", e:"🍫", kcal:195,p:24,c:16,f:4,min:2,
         ing:[["1 scoop","30 g","chocolate whey or casein"],["1 tbsp","8 g","unsweetened cocoa"],["¼ tsp","¼ tsp","baking powder"],["3 tbsp","45 ml","unsweetened almond milk"]],
@@ -2878,12 +2940,13 @@ const CONFIG = {
   // Checkout AVULSO de cada upsell (para comprar de dentro do app depois).
   // Não use o link /u/ do funil: ele só funciona logo após a compra principal.
   checkout: {
-    airfryer: "https://checkout.kashpay.com/checkout/checkout-1795894144793",   // Upsell 1: Air Fryer Bible ($9.90)
-    treats:   "https://checkout.kashpay.com/checkout/checkout-1795894379983",     // Upsell 2: Sweet Treats ($7)
+    airfryer: "https://checkout.kashpay.com/checkout/checkout-1795894144793",   // Upsell 1: Air Fryer Bible
+    treats:   "https://checkout.kashpay.com/checkout/checkout-1795894379983",     // Upsell 2: Sweet Treats
     vip:      "https://checkout.kashpay.com/checkout/checkout-1795894512598"         // Upsell 3: Acesso VIP vitalício (direto no checkout)
   },
-  vipPrice: "$79",
-  vipFromPrice: "$149",   // Preço "de" (riscado) na oferta do VIP.   // Preço do VIP mostrado no app. Troque pelo valor fixo que você definir na KashPay.
+  currency: "EUR",  // moeda exibida no app (os valores abaixo são números)
+  vipPrice: 79,
+  vipFromPrice: 149,   // Preço "de" (riscado) na oferta do VIP.   // Preço do VIP mostrado no app. Troque pelo valor fixo que você definir na KashPay.
   // Se o checkout aceitar o e-mail pré-preenchido pela URL, coloque aqui o nome do parâmetro (ex.: "email").
   // Palavras-chave de desbloqueio (versão de arquivo único). Guardadas só como hash, para não aparecerem no código.
   // Para trocar um código: abra o app, aperte F12 > Console, digite  lpHash("NOVO-CODIGO")  e cole o resultado aqui.
@@ -2945,10 +3008,12 @@ const S = {
 };
 const LANGS=["en","fr","es","it"];
 const detectLang=()=>{const n=((navigator.languages&&navigator.languages[0])||navigator.language||"en").slice(0,2).toLowerCase();return LANGS.includes(n)?n:"en";};
+if(!S.get("lang_fr_v1",false)){S.set("lang","fr");S.set("units","m");S.set("lang_fr_v1",true);}  // uma única vez: todo mundo passa a ver em francês; depois a escolha da pessoa é respeitada
 let lang=S.get("lang",null)||"fr";if(!LANGS.includes(lang))lang="en";
 const t=(k,v)=>{let x=(UI[lang]&&UI[lang][k]!=null)?UI[lang][k]:(UI.en[k]!=null?UI.en[k]:k);if(v)x=x.replace(/\{(\w+)\}/g,(_,n)=>v[n]!=null?v[n]:"");return x;};
 const LOC=()=>t("locale");
 const num=n=>Number(n).toLocaleString(LOC());
+const money=v=>{const n=typeof v==="number"?v:parseFloat(String(v).replace(/[^0-9.,]/g,"").replace(",","."));if(!isFinite(n))return String(v);try{return n.toLocaleString(LOC(),{style:"currency",currency:CONFIG.currency||"EUR",minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});}catch(e){return "€"+n;}};
 let MEMBER=null, C=null, units=S.get("units",lang==="en"?"us":"m"), filter="all", planWeek=null, planDay=null, woWeek=null;
 const $=id=>document.getElementById(id);
 const u=(us,m)=>units==="us"?us:m;
@@ -3119,9 +3184,9 @@ function renderRecipes(){
   $("extras").innerHTML=C.extras.map((e,i)=>{const rs=(e.recipes||[]).filter(r=>!q||r.name.toLowerCase().includes(q));
     return `<div class="card mod" style="margin-bottom:12px"><div class="art" style="${e.img?`background-image:linear-gradient(rgba(10,15,12,.1),rgba(10,15,12,.55)),url('${esc(e.img)}')`:""}">${e.img?"":`<span class="ic">${ic(i?"star":"flame")}</span><span class="line"></span>`}</div>
       <div class="bd"><div class="row" style="justify-content:space-between"><span class="num">0${i+6}</span><span class="tag">${t(e.owned?"unlocked":"bonus")}</span></div>
-      <h3>${esc(e.name)}</h3><p>${t("n_recipes",{n:e.count})}${e.owned?"":` · ${t("one_time",{p:e.price})}`}</p>
+      <h3>${esc(e.name)}</h3><p>${t("n_recipes",{n:e.count})}${e.owned?"":` · ${t("one_time",{p:money(e.price)})}`}</p>
       ${e.owned?`<div class="list" style="margin-top:12px">${rs.map(recipeRow).join("")}</div>`
-        :`<a class="btn" style="margin-top:14px" href="${esc(buyUrl(e.key))}" target="_blank" rel="noopener" onclick="markPurchase()">${t("unlock_for",{p:e.price})}</a>
+        :`<a class="btn" style="margin-top:14px" href="${esc(buyUrl(e.key))}" target="_blank" rel="noopener" onclick="markPurchase()">${t("unlock_for",{p:money(e.price)})}</a>
           ${MODE==="api"?`<button class="btn ghost sm" style="margin-top:8px;width:100%" onclick="refreshAccess()">${t("refresh")}</button>`:codeBox("code_"+e.key)}`}</div></div>`;}).join("");
   const mo=MEMBER.monthsIn||1;
   $("challenges").innerHTML=CHALLENGES.map(([k,m])=>{const open=mo>=m;
@@ -3163,8 +3228,8 @@ function buyUrl(key){let url=CONFIG.checkout[key]||CONFIG.subscribeUrl;
 function markPurchase(){S.set("pendingBuy",Date.now());}
 async function refreshAccess(){if(MODE!=="api")return;toast(t("t_checkbuy"));const own=()=>(C&&C.extras||[]).filter(e=>e.owned).length+(C&&C.vip&&C.vip.owned?1:0);const b=own();await bootApi(true);
   const a=own();toast(t(a>b?"t_unlocked":"t_notfound"));}
-function vipBuyBtn(cls){return `<a class="btn goldb ${cls||""}" style="height:auto;min-height:52px;padding:12px 10px;font-size:14px;letter-spacing:.2px;line-height:1.25;text-align:center" href="${esc(buyUrl("vip"))}" target="_blank" rel="noopener" onclick="markPurchase()">${ic("crown")} ${t("vp_cta",{p:CONFIG.vipPrice})}</a><div class="vipmicro">${t("vp_micro",{p:CONFIG.vipPrice})}</div>`;}
-const vipHead=()=>`<span class="pill goldp" style="position:relative">${t("vp_badge")}</span><h2 class="vph">${t("vp_h",{old:CONFIG.vipFromPrice,new:CONFIG.vipPrice})}</h2>`;
+function vipBuyBtn(cls){return `<a class="btn goldb ${cls||""}" style="height:auto;min-height:52px;padding:12px 10px;font-size:14px;letter-spacing:.2px;line-height:1.25;text-align:center" href="${esc(buyUrl("vip"))}" target="_blank" rel="noopener" onclick="markPurchase()">${ic("crown")} ${t("vp_cta",{p:money(CONFIG.vipPrice)})}</a><div class="vipmicro">${t("vp_micro",{p:money(CONFIG.vipPrice)})}</div>`;}
+const vipHead=()=>`<span class="pill goldp" style="position:relative">${t("vp_badge")}</span><h2 class="vph">${t("vp_h",{old:money(CONFIG.vipFromPrice),new:money(CONFIG.vipPrice)})}</h2>`;
 function vipCounts(){const cs=(C.vip&&C.vip.celebrations)||[];return {n:cs.length,r:cs.reduce((a,c)=>a+(c.count||(c.recipes||[]).length),0)};}
 function nextHoliday(){const o=celSorted(curCountry()).find(x=>x.d&&daysTo(x.d)>=0&&x.c.when.default!=="bday");if(!o)return "";const c=o.c,cnt=c.count||(c.recipes||[]).length;
   return `<p class="vipnext">${c.emoji} ${t("vp_next",{name:esc(c.name),w:whenTxt(o.d).toLocaleLowerCase(LOC()),r:cnt})}</p>`;}
@@ -3175,8 +3240,8 @@ function renderUpsellCard(){if(C.vip&&!C.vip.owned){const k=vipCounts();
   const m=(C.extras||[]).filter(e=>!e.owned);if(!m.length){$("upsellCard").innerHTML="";return;}const e=m[0];
   $("upsellCard").innerHTML=`<div class="card" style="margin-top:10px;padding:16px"><span class="pill">${t("bonus_up")}</span>
     <div class="sf" style="font-size:21px;font-weight:700;margin-top:12px">${esc(e.name)}</div>
-    <p style="font-size:12.5px;color:var(--muted);margin-top:4px">${t("bonus_recipes",{n:e.count,p:e.price})}</p>
-    <a class="btn" style="margin-top:14px" href="${esc(buyUrl(e.key))}" target="_blank" rel="noopener" onclick="markPurchase()">${t("unlock_now",{p:e.price})}</a></div>`;}
+    <p style="font-size:12.5px;color:var(--muted);margin-top:4px">${t("bonus_recipes",{n:e.count,p:money(e.price)})}</p>
+    <a class="btn" style="margin-top:14px" href="${esc(buyUrl(e.key))}" target="_blank" rel="noopener" onclick="markPurchase()">${t("unlock_now",{p:money(e.price)})}</a></div>`;}
 
 /* ---------- Sheets ---------- */
 function openSheet(){$("sheetBg").classList.add("on");document.body.style.overflow="hidden";}
@@ -3245,10 +3310,10 @@ function renderVip(){const own=!!(C.vip&&C.vip.owned);
   $("vipLocked").style.display=own?"none":"";$("vipOpen").style.display=own?"":"none";
   if(!own){const k=vipCounts(),up=celSorted(curCountry());
     $("vipLocked").innerHTML=`<div class="card vipcta"><div class="crown">${ic("crown")}</div>${vipHead()}
-      <p class="vp">${t("vp_p1")}</p><p class="vp">${t("vp_p2",{p:CONFIG.vipPrice})}</p>
+      <p class="vp">${t("vp_p1")}</p><p class="vp">${t("vp_p2",{p:money(CONFIG.vipPrice)})}</p>
       <p class="vp" style="font-weight:700;color:#fff">${t("vp_get")}</p>
       <ul class="vipul" style="position:relative"><li>${t("vp_b1")}</li><li>${t("vp_b2",k)}</li><li>${t("vp_b3")}</li></ul>
-      ${nextHoliday()}<div class="vipclose">${t("vp_close",{p:CONFIG.vipPrice})}</div>
+      ${nextHoliday()}<div class="vipclose">${t("vp_close",{p:money(CONFIG.vipPrice)})}</div>
       <div style="position:relative;margin-top:14px">${vipBuyBtn()}</div>
       ${MODE==="api"?`<button class="btn ghost sm" style="position:relative;margin-top:8px;width:100%" onclick="refreshAccess()">${t("refresh")}</button>`:codeBox("code_vip")}</div>
       <h2 class="sec" style="font-size:20px">${ic("lock")} ${t("vip_preview")}</h2>
